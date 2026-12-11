@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototype: Khmer Sign Language to Khmer text and voice, in your browser.">
+  <title>SignVoice – sign to voice in Khmer (prototype)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="logo">SignVoice <small>prototype</small></span>
+    <nav aria-label="Sections">
+      <button id="tab-translate" aria-pressed="true">Translate</button>
+      <button id="tab-contribute" hidden aria-pressed="false">Contribute</button>
+    </nav>
+  </header>
+
+  <main id="app" data-tab="translate">
+    <div id="viewport">
+    <div id="stage" class="mirror">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <div id="cover">
+        <h1 id="title">Sign. Hear it in Khmer.</h1>
+        <p id="lead" hidden>Your recording helps it understand more people.</p>
+        <ol id="steps">
+          <li class="now"><i>1</i>Start camera</li>
+          <li><i>2</i>Sign, then lower hands</li>
+          <li><i>3</i>Hear it</li>
+        </ol>
+        <button id="start" class="primary big" disabled>Start camera</button>
+        <p id="covertext">Your video stays on this device.</p>
+      </div>
+
+      <button id="stop" class="pill" hidden>Stop</button>
+      <div class="toggles">
+        <button id="voice" class="pill" aria-pressed="true">Voice</button>
+        <button id="mirror" class="pill" aria-pressed="true">Mirror</button>
+      </div>
+      <div id="status" role="status" hidden></div>
+      <div id="count" hidden></div>
+
+      <aside id="coach" aria-label="How to sign it" hidden>
+        <button id="close" class="x" aria-label="Close">×</button>
+        <canvas id="learnfig" width="360" height="300" aria-label="Stick figure showing the sign"></canvas>
+        <b id="lkm" lang="km"></b>
+        <span id="len"></span>
+        <div class="actions">
+          <button id="hear" class="ghost">Hear</button>
+          <button id="teach" class="ghost">Record it</button>
+        </div>
+      </aside>
+
+      <p id="fps"></p>
+    </div>
+    </div>
+
+    <div id="result" aria-live="polite">
+      <small>RESULT</small>
+      <div id="rkm" lang="km">Waiting for a sign</div>
+      <div id="ren">The Khmer word appears here</div>
+      <div id="conf" hidden><i></i></div>
+      <button id="replay" class="round" aria-label="Play the voice again" hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <details id="more" hidden><summary>Other guesses</summary><ul id="top"></ul></details>
+    </div>
+
+    <section id="contribute" hidden>
+      <label class="step" for="pick"><i>1</i>Pick a word</label>
+      <select id="pick"></select>
+      <div class="step"><i>2</i>Watch the coach on the camera</div>
+      <div class="step"><i>3</i>Record yourself</div>
+      <label class="consent"><input type="checkbox" id="consent">
+        <span>I agree to share the <b>movement points</b> of my recording (never the video) so it can improve this demo and be used by other visitors. I am 18 or older, or have a parent's permission.</span>
+      </label>
+      <button id="record" class="primary wide" disabled>Record</button>
+      <div id="after" hidden>
+        <p id="heard"></p>
+        <button id="send" class="primary">Share it</button>
+        <button id="redo" class="ghost">Try again</button>
+      </div>
+      <p id="thanks" role="status"></p>
+      <p class="muted" id="total"></p>
+    </section>
+
+    <section id="translate">
+      <div class="dockhead">
+        <h2>Signs</h2>
+        <div id="filters" role="group" aria-label="Filter signs"></div>
+      </div>
+      <ul id="words" class="strip"></ul>
+    </section>
+  </main>
+
+  <footer>Prototype with a fixed list of signs. Not checked by Khmer Sign Language experts and not an interpreter. Camera video is never uploaded.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
